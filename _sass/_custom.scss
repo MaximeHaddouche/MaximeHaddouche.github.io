@@ -1,10 +1,26 @@
 /* ==========================================================================
-   CUSTOM: Syne + Spectral + Klein blue, black and white, automatic dark mode
+   CUSTOM: Syne + Spectral + Klein blue, black and white, dark mode
    Loaded last from assets/css/main.scss, so it overrides the theme.
    ========================================================================== */
 
+/* Colours. Dark mode follows the system setting, unless the visitor picked a
+   mode with the button in the masthead: that sets data-theme="light" or
+   "dark" on <html> (see assets/js/theme-toggle.js). */
+
+@mixin dark-colours {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --ink: #f0f0f0;
+  --mute: #a0a0a0;
+  --faint: #7a7a7a;
+  --rule: #2a2a2a;
+  --soft: #161616;
+  --link: #8ea2ff;
+  --link-line: rgba(142, 162, 255, 0.6);
+}
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff;
   --ink: #0d0d0d;
   --mute: #646464;
@@ -16,15 +32,62 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0b0b;
-    --ink: #f0f0f0;
-    --mute: #a0a0a0;
-    --faint: #7a7a7a;
-    --rule: #2a2a2a;
-    --soft: #161616;
-    --link: #8ea2ff;
-    --link-line: rgba(142, 162, 255, 0.6);
+  :root:not([data-theme="light"]) {
+    @include dark-colours;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-colours;
+}
+
+/* light / dark switch in the masthead */
+
+.theme-toggle {
+  order: 1;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    transition: transform 0.3s;
+  }
+
+  @include breakpoint($large) {
+    order: 2;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle svg {
+    transform: rotate(180deg);
   }
 }
 
@@ -154,10 +217,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .masthead__menu {
+  order: 2;
   flex: 1 1 100%;
   min-width: 0;
 
   @include breakpoint($large) {
+    order: 1;
     flex-basis: 20rem;
   }
 }
@@ -587,7 +652,9 @@ td {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a {
+  a,
+  .theme-toggle,
+  .theme-toggle svg {
     transition: none;
   }
 }

@@ -131,8 +131,8 @@ Each item has a `title` (as shown, capitals included) and a `url`. Lines startin
 
 ## Colours and fonts
 
-- **Colours:** the top of `_sass/_custom.scss` defines them twice, for light mode (`:root`) and dark mode (`@media (prefers-color-scheme: dark)`): `--ink` text and links, `--link-line` the underline of links, `--mute` co-authors and secondary text, `--faint` venue links, `--link` Klein blue, `--rule` thin lines. Change a value in both blocks.
-- **Dark mode** follows the visitor's system setting; there is nothing to switch.
+- **Colours:** the top of `_sass/_custom.scss` defines them twice, for light mode (`:root`) and dark mode (the `dark-colours` block): `--ink` text and links, `--link-line` the underline of links, `--mute` co-authors and secondary text, `--faint` venue links, `--link` Klein blue, `--rule` thin lines. Change a value in both blocks.
+- **Dark mode** follows the visitor's system setting by default. The round button at the top right of every page switches between light and dark, and the choice is remembered in that browser. The code is in `assets/js/theme-toggle.js`, plus a one-line script in `_includes/head/custom.html` that applies the saved choice before the page draws.
 - **Fonts:** Syne (headings, your name) and Spectral (text) come from Google Fonts. To change them, update the font link in `_includes/head/custom.html` and the names in `$spectral` and `$syne` in `_sass/_variables.scss`.
 
 ## Publishing a change
