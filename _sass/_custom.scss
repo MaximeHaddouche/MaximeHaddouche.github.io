@@ -343,6 +343,12 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+.author--no-avatar .author__social {
+  @include breakpoint($large) {
+    margin-top: 0;
+  }
+}
+
 .author__social {
   list-style: none;
   margin: 12px 0 0;
@@ -436,6 +442,17 @@ h1, h2, h3, h4, h5, h6 {
     flex-wrap: wrap;
     gap: 0 1rem;
     margin-top: 10px;
+  }
+
+  /* pages without the photo: one column */
+  .sidebar > .author--no-avatar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .author--no-avatar .author__content,
+  .author--no-avatar .author__urls-wrapper,
+  .author--no-avatar .author__social {
+    grid-column: 1;
   }
 
   .author__content,

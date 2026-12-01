@@ -4,8 +4,13 @@
   {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
 {% endif %}
 
-<div itemscope itemtype="http://schema.org/Person">
+{% comment %} The photo is shown on the homepage only. {% endcomment %}
+{% assign show_avatar = false %}
+{% if page.url == "/" %}{% assign show_avatar = true %}{% endif %}
 
+<div itemscope itemtype="http://schema.org/Person"{% unless show_avatar %} class="author--no-avatar"{% endunless %}>
+
+  {% if show_avatar %}
   <div class="author__avatar">
     {% if author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}">
@@ -13,6 +18,7 @@
     	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
     {% endif %}
   </div>
+  {% endif %}
 
   <ul class="author__social">
     {% if author.github %}<li><a href="https://github.com/{{ author.github }}">GitHub</a></li>{% endif %}
