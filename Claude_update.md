@@ -43,7 +43,7 @@ Most pages are "timelines": a date or year in the left column, the content in th
 - **One entry is one line** starting with `* `. Do not leave empty lines between entries of the same year.
 - **Three widths of left column:** `list` for years, `list wide` for longer dates such as `Nov 2026 – now`, `list news` for News dates.
 - **The first bold part of an entry is its title line.** `**Event name** rest of the line` puts "Event name" in black on its own line and the rest in grey below it. In publications, the first link plays that role.
-- **Link colours are automatic:** links are light grey, turning blue on hover. Publication titles in the lists and your email address are always blue. To make another link blue (a paper named inside a sentence), add `{: .pub}` right after it: `[Paper title](https://...){: .pub}`.
+- **Link colours are automatic:** links are black with a thin Klein-blue underline, turning blue on hover. Publication titles in the lists and your email address are blue without underline, and venue links in the publication lists are grey. To make another link blue (a paper named inside a sentence), add `{: .pub}` right after it: `[Paper title](https://...){: .pub}`.
 
 ## Homepage (`_pages/about.md`)
 
@@ -131,7 +131,7 @@ Each item has a `title` (as shown, capitals included) and a `url`. Lines startin
 
 ## Colours and fonts
 
-- **Colours:** the top of `_sass/_custom.scss` defines them twice, for light mode (`:root`) and dark mode (`@media (prefers-color-scheme: dark)`): `--ink` text, `--mute` co-authors and secondary text, `--faint` links, `--link` Klein blue, `--rule` thin lines. Change a value in both blocks.
+- **Colours:** the top of `_sass/_custom.scss` defines them twice, for light mode (`:root`) and dark mode (`@media (prefers-color-scheme: dark)`): `--ink` text and links, `--link-line` the underline of links, `--mute` co-authors and secondary text, `--faint` venue links, `--link` Klein blue, `--rule` thin lines. Change a value in both blocks.
 - **Dark mode** follows the visitor's system setting; there is nothing to switch.
 - **Fonts:** Syne (headings, your name) and Spectral (text) come from Google Fonts. To change them, update the font link in `_includes/head/custom.html` and the names in `$spectral` and `$syne` in `_sass/_variables.scss`.
 
