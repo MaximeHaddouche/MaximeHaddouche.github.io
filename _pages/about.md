@@ -16,7 +16,7 @@ I am a Machine Learning researcher at [CNRS](https://www.cnrs.fr/en), in the [LA
 
 Previously, I was a postdoctoral fellow at [Inria](https://www.inria.fr/en) Paris within the [SIERRA](https://sierra-mlopt.github.io/) team, in collaboration with [Umut Simsekli](https://www.di.ens.fr/umut.simsekli/). Before that, I was part of the [Inria-London Programme](http://london.inria.fr/home/), a joint programme between Inria and University College London, for my PhD thesis [PAC-Bayes Learning From An Optimisation Perspective](/files/139903_HADDOUCHE_2024_archivage-2.pdf){: .pub}, under the supervision of [Benjamin Guedj](https://bguedj.github.io/).
 
-Among others: Learning Theory, Online Learning, Optimisation, Bandits.
+Research interests: Learning Theory, Online Learning, Optimisation, Bandits, Reinforcement Learning.
 
 ## News
 
