@@ -121,7 +121,7 @@ In the `author:` block:
 - `bio`: the text under your photo. HTML is allowed; `<br>` makes a line break. Keep it between single quotes `'...'`, because it contains double quotes.
 - `email`: shown in blue under the bio.
 - `github`, `googlescholar`, `orcid`: the three links under the photo. Leave a value empty to hide that link.
-- `avatar`: the photo, a file in `images/`. It is shown in greyscale, cropped to 4:5, whatever the original.
+- `avatar`: the photo, a file in `images/`. It is shown in its original colours, cropped to a 4:5 portrait.
 
 `description` at the top of the file is the text search engines show. A mistake in `_config.yml` (a missing quote, a bad indentation) breaks the whole build, so change it carefully.
 

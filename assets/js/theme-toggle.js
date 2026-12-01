@@ -36,4 +36,13 @@
 
   if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', label);
   label();
+
+  /* The theme's menu measures itself on load and on window resize, before the
+     web fonts are in. Once they are, ask it to measure again; each pass brings
+     back at most one hidden item, hence the few passes. */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      for (var i = 0; i < 6; i++) window.dispatchEvent(new Event('resize'));
+    });
+  }
 })();
