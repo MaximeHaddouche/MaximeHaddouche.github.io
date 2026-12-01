@@ -1,0 +1,571 @@
+/* ==========================================================================
+   CUSTOM: Syne + Spectral + Klein blue, black and white, automatic dark mode
+   Loaded last from assets/css/main.scss, so it overrides the theme.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #0d0d0d;
+  --mute: #646464;
+  --faint: #8a8a8a;
+  --rule: #e2e2e2;
+  --soft: #f5f5f5;
+  --link: #{$link-color};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0b;
+    --ink: #f0f0f0;
+    --mute: #a0a0a0;
+    --faint: #7a7a7a;
+    --rule: #2a2a2a;
+    --soft: #161616;
+    --link: #8ea2ff;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: $spectral;
+}
+
+::selection {
+  background: var(--link);
+  color: var(--bg);
+}
+
+/* links: light grey, no underline; Klein blue with a thin underline on hover.
+   Kept in Klein blue: publication titles, the email address, and any link
+   marked {: .pub} in markdown (a publication named inside a sentence). */
+
+a,
+a:visited {
+  color: var(--faint);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+a:hover,
+a:active {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+a.pub,
+a.pub:visited {
+  color: var(--link);
+}
+
+.page__content a,
+.archive a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* headings in Syne */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $syne;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.page__title {
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.9em;
+
+  @include breakpoint($medium) {
+    font-size: 2.8rem;
+  }
+}
+
+/* section headings (News, Preprints, Education...) */
+
+.page__content > h2,
+.archive > h2 {
+  margin: 2.4rem 0 0.8rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+/* masthead: name large on the left, lowercase menu on the right */
+
+.masthead {
+  background: var(--bg);
+  border-bottom: 1px solid var(--ink);
+}
+
+.masthead__inner-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  padding: 1.6em 1em 0.8em;
+  font-family: $spectral;
+
+  &:before,
+  &:after {
+    content: none;
+  }
+}
+
+.masthead__title,
+.masthead__title:visited {
+  font-family: $syne;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+
+  @include breakpoint($large) {
+    font-size: 3.2rem;
+  }
+}
+
+.masthead__title:hover {
+  color: var(--ink);
+}
+
+.masthead__menu {
+  flex: 1 1 100%;
+  min-width: 0;
+
+  @include breakpoint($large) {
+    flex-basis: 20rem;
+  }
+}
+
+.greedy-nav {
+  display: flex;
+  min-width: 0;
+  background: var(--bg);
+
+  @include breakpoint($large) {
+    justify-content: flex-end;
+  }
+
+  a,
+  a:visited {
+    margin: 0 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--link);
+  }
+
+  a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .visible-links {
+    li:first-child {
+      font-weight: 400;
+    }
+
+    li:first-child a {
+      margin-left: 0;
+    }
+
+    a:before {
+      display: none;
+    }
+  }
+
+  button {
+    background-color: var(--ink);
+  }
+
+  button:not(.hidden) ~ .visible-links {
+    margin-right: 3.5rem;
+  }
+
+  .navicon,
+  .navicon:before,
+  .navicon:after {
+    background: var(--bg);
+  }
+
+  .hidden-links {
+    background: var(--bg);
+    border-color: var(--rule);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+
+    a:hover {
+      background: var(--soft);
+    }
+
+    &:before {
+      border-color: var(--rule) transparent;
+    }
+
+    &:after {
+      border-color: var(--bg) transparent;
+    }
+  }
+}
+
+/* sidebar: greyscale 4:5 portrait, short bio, links as text */
+
+.sidebar {
+  p,
+  li {
+    font-family: $spectral;
+    font-size: 0.85rem;
+  }
+
+  .author__name {
+    display: none;
+  }
+}
+
+.author__avatar img {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  filter: grayscale(1) contrast(1.08);
+
+  @include breakpoint($large) {
+    padding: 0;
+    border: 0;
+  }
+}
+
+.author__social {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+
+  li {
+    margin: 0 0 3px;
+  }
+
+  a,
+  a:visited {
+    color: var(--faint);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+}
+
+.author__bio {
+  color: var(--mute);
+  line-height: 1.45;
+
+  @include breakpoint($large) {
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+}
+
+.author__urls {
+  i {
+    display: none;
+  }
+
+  li {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  a,
+  a:visited {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    color: var(--faint);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  a[href^="mailto:"],
+  a[href^="mailto:"]:visited {
+    color: var(--link);
+  }
+}
+
+@media screen and (max-width: 57.8em) {
+  .sidebar > [itemscope] {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+
+  .author__avatar {
+    display: block;
+    width: 96px;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    img {
+      max-width: 96px;
+    }
+  }
+
+  .author__content {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .author__urls-wrapper {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .author__social {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 10px;
+  }
+
+  .author__content,
+  .author__urls-wrapper {
+    display: block;
+    padding: 0;
+  }
+
+  .author__urls-wrapper button {
+    display: none;
+  }
+
+  .author__urls {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
+    position: static;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    z-index: auto;
+
+    &:before,
+    &:after {
+      display: none;
+    }
+  }
+}
+
+/* homepage opening statement */
+
+.page__content .intro {
+  font-family: $syne;
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0 0 1.2em;
+  color: var(--ink);
+
+  @include breakpoint($medium) {
+    font-size: 2.1rem;
+  }
+}
+
+/* timelines: publications, events, news, CV.
+   Wrap markdown in <div class="list" markdown="1">: each heading goes in the
+   left column, the list or paragraph after it in the right column. */
+
+.list {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  margin: 0 0 2.5rem;
+  border-top: 1px solid var(--ink);
+
+  &[hidden] {
+    display: none;
+  }
+
+  > h2,
+  > h3 {
+    grid-column: 1;
+    margin: 0;
+    padding: 1.1rem 1rem 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.45rem;
+    line-height: 1.05;
+  }
+
+  > ul,
+  > p {
+    grid-column: 2;
+    margin: 0;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  > p {
+    color: var(--mute);
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  li {
+    max-width: 66ch;
+    margin: 0 0 1rem;
+    color: var(--mute);
+    line-height: 1.5;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    > p {
+      margin: 0;
+    }
+  }
+
+  li > a:first-child,
+  li > p:first-child > a:first-child,
+  li > strong:first-child,
+  > p > strong:first-child {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 1.05em;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  em {
+    white-space: nowrap;
+  }
+
+  /* publication titles stay Klein blue */
+  li > a:first-child,
+  li > a:first-child:visited,
+  li > p:first-child > a:first-child {
+    color: var(--link);
+  }
+}
+
+.list.wide {
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+
+  > h2,
+  > h3 {
+    padding-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+.list.news {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+
+  > h3 {
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-top: 1.15rem;
+  }
+
+  > p {
+    color: var(--ink);
+  }
+}
+
+@media screen and (max-width: 37.5em) {
+  .list,
+  .list.wide,
+  .list.news {
+    grid-template-columns: minmax(0, 1fr);
+
+    > h2,
+    > h3 {
+      padding-bottom: 0.3rem;
+      border-bottom: 0;
+    }
+
+    > ul,
+    > p {
+      grid-column: 1;
+      padding-top: 0.3rem;
+    }
+  }
+}
+
+.more {
+  margin-top: -1rem;
+}
+
+/* footer */
+
+.page__footer {
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  color: var(--mute);
+}
+
+.page__footer-copyright {
+  font-family: $spectral;
+  font-size: 0.8rem;
+}
+
+/* dark mode for remaining theme surfaces */
+
+code,
+pre,
+.highlight {
+  background: var(--soft);
+}
+
+hr,
+table,
+th,
+td {
+  border-color: var(--rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}

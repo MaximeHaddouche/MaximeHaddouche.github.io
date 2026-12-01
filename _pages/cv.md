@@ -1,34 +1,36 @@
 ---
 layout: archive
-title: ""
+title: "CV"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
 ---
 
+## Work experience
 
-Education
-======
+<div class="list wide" markdown="1">
 
-* Ph.D in Statistical Learning, [Inria](https://www.inria.fr/en), 2024 
-* Agrégation de Mathématiques (french diploma for Mathematical teaching), [ENS Paris-Saclay](https://ens-paris-saclay.fr/) , 2019
+### Nov 2026 – now
 
-Work experience
-======
-* Spring-Summer 2021
-Research Assistant in Online Learning
-  * [Sorbonne Université](https://www.sorbonne-universite.fr/)
-  * Supervisor: [Olivier Wintenberger](http://wintenberger.fr/)
+**Machine Learning Researcher** [CNRS](https://www.cnrs.fr/en), [LAMSADE](https://www.lamsade.dauphine.fr/), [Université Paris Dauphine-PSL](https://dauphine.psl.eu/en/)
 
-* Oct 2019-Aug 2020: Research Assistant in Statistical Learning
-  * [University College of London](https://www.ucl.ac.uk/)
-  * Supervisor: [Benjamin Guedj](https://bguedj.github.io/)
+### Oct 2024 – Oct 2026
 
-* Summer 2018: Research Assistant in Natural Language Processing
-  * xBrain (Parisian startup)
-  * Supervisor: [Warith Harchaoui](https://www.harchaoui.org/warith/)
-  
+**Postdoctoral fellow** [Inria](https://www.inria.fr/en) Paris, [SIERRA](https://sierra-mlopt.github.io/) team
 
-  
-  
+</div>
+
+## Education
+
+<div class="list wide" markdown="1">
+
+### 2024
+
+**PhD in Statistical Learning** [Inria](https://www.inria.fr/en) and [University College London](https://www.ucl.ac.uk/), [Inria-London Programme](http://london.inria.fr/home/) · Thesis: [PAC-Bayes Learning From An Optimisation Perspective](/files/139903_HADDOUCHE_2024_archivage-2.pdf){: .pub}
+
+### 2019
+
+**Agrégation de Mathématiques** French national examination for teaching mathematics · [ENS Paris-Saclay](https://ens-paris-saclay.fr/)
+
+</div>

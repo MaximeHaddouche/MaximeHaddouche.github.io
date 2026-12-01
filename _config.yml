@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Maxime Haddouche"
 title_separator          : "-"
 name                     : &name "Maxime Haddouche"
-description              : &description "Postdoctorate researcher in Learning Theory. "
+description              : &description "Machine Learning researcher at CNRS, LAMSADE, Université Paris Dauphine-PSL."
 url                      : https://MaximeHaddouche.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "MaximeHaddouche/MaximeHaddouche.github.io"
@@ -82,12 +82,12 @@ analytics:
 author:
   name             : "Maxime Haddouche"
   avatar           : "profile.png"
-  bio              : "Postdoc researcher in Learning Theory"
-  location         : "Paris"
+  bio              : 'Machine Learning researcher<br>CNRS, <a href="https://www.lamsade.dauphine.fr/">LAMSADE</a><br>Université Paris Dauphine-PSL'
+  location         : # "Paris"
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=0U7gG1sAAAAJ&hl=fr&oi=ao"
-  email            :
+  email            : "maxime.haddouche@cnrs.fr"
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
@@ -130,6 +130,7 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - CHANGELOG
+  - Claude_update.md
   - Capfile
   - Gemfile
   - Gruntfile.js
