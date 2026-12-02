@@ -45,7 +45,7 @@ author_profile: true
 
 ### AISTATS
 
-2022, 2025, 2026
+2022, 2026, 2027
 
 ### COLT
 
